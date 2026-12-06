@@ -59,9 +59,27 @@ function Floor() {
     lines.push(o.line([k, -FLOOR, 0], [k, FLOOR, 0]));
     lines.push(o.line([-FLOOR, k, 0], [FLOOR, k, 0]));
   }
+  // A clock ring on the floor around the core: time is the ground everything stands on.
+  const ring = o.path(arc(o, 0, 0, 134, 0, 0, Math.PI * 2, 96));
+  const ticks: string[] = [];
+  for (let i = 0; i < 60; i++) {
+    const t = (i / 60) * Math.PI * 2;
+    const len = i % 5 === 0 ? 12 : 5;
+    ticks.push(o.line([Math.cos(t) * (134 - len), Math.sin(t) * (134 - len), 0], [Math.cos(t) * 134, Math.sin(t) * 134, 0]));
+  }
+  // Height dimension beside the core.
+  const dx = -R - 40;
   return (
-    <g className="a-fade" style={d(0)}>
-      <path d={lines.join("")} stroke={G.line} strokeWidth="1" />
+    <g>
+      <g className="a-fade" style={d(0)}>
+        <path d={lines.join("")} stroke={G.line} strokeWidth="1" />
+      </g>
+      <g className="a-fade" style={d(0.35)}>
+        <path d={ring} stroke={G.muted} strokeOpacity="0.45" strokeWidth="1" />
+        <path d={ticks.join("")} stroke={G.muted} strokeOpacity="0.7" strokeWidth="1" />
+        <path d={o.line([dx, R + 40, 0], [dx, R + 40, CH])} stroke={G.muted} strokeOpacity="0.7" strokeWidth="1" />
+        <path d={o.line([dx - 6, R + 46, 0], [dx + 6, R + 34, 0]) + o.line([dx - 6, R + 46, CH], [dx + 6, R + 34, CH])} stroke={G.muted} strokeOpacity="0.7" strokeWidth="1" />
+      </g>
     </g>
   );
 }

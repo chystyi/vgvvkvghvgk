@@ -61,3 +61,12 @@ builds never show these notes.
 17. **Dark redesign.** FAQ, process and "about" sections were removed from the
     pages by design. The FAQ texts are kept in `content/` and can be brought back.
     The homepage examples per service (`content/services.ts → examples`) need a quick check.
+18. **Integrations shown** (`content/integrations.ts`): Telegram, Instagram, Viber,
+    WhatsApp, Gmail, Google Таблиці/Диск/Календар, HubSpot, KeyCRM, Notion, Trello,
+    Slack, Shopify, WooCommerce, Хорошоп, Prom.ua, Нова пошта, Checkbox, OpenAI,
+    Claude, Gemini, n8n, Make. All have public APIs; they're shown as integration
+    options with a "not a partnership" note. Remove any you don't want to offer.
+19. **Scenarios** (`content/scenarios.ts`) are labelled as illustrations, not client
+    projects. Check the step wording.
+20. **Calculator defaults**: 5 people, 8 h/week, 200 ₴/h, 50 % automatable;
+    4.33 weeks/month. Adjust in `components/home/Calculator.tsx` if needed.

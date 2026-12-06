@@ -19,7 +19,7 @@ export function ContactSection({
   const Heading = asPageTitle ? "h1" : "h2";
   return (
     <section id={FORM_ANCHOR} aria-labelledby={`${FORM_ANCHOR}-title`} className="scroll-mt-16 border-b border-line">
-      <div className="wrap py-20 md:py-28">
+      <div className="wrap py-14 md:py-28">
         <div className="grid border border-line lg:grid-cols-12">
           <div className="flex flex-col border-b border-line p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-10">
             <Heading id={`${FORM_ANCHOR}-title`} className="text-h2 font-medium">

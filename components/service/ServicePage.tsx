@@ -2,6 +2,7 @@ import Link from "next/link";
 import { services, serviceBySlug, type ServiceSlug } from "@/content/services";
 import { ServiceGraphic } from "@/components/graphics/ServiceGraphic";
 import { ContactSection } from "@/components/forms/ContactSection";
+import { Scenarios } from "@/components/home/Scenarios";
 import { CtaLink } from "@/components/layout/CtaLink";
 import { ContactLink } from "@/components/analytics/ContactLink";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -9,6 +10,9 @@ import { Arrow } from "@/components/ui/Arrow";
 import { ReviewNote } from "@/components/ui/ReviewNote";
 import { CTA_LABEL, site } from "@/lib/site";
 import { serviceJsonLd } from "@/lib/seo";
+
+/** The illustrative scenario that opens first on each service page. */
+const SCENARIO = { automation: 0, ecommerce: 1, ai: 2, development: 3 } as const;
 
 /** Independent landing page for one service — an ad destination. */
 export function ServicePage({ slug }: { slug: ServiceSlug }) {
@@ -45,7 +49,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
       </section>
 
       <section aria-labelledby="use-title" className="border-b border-line">
-        <div className="wrap py-20 md:py-28">
+        <div className="wrap py-14 md:py-28">
           <h2 id="use-title" className="text-h2 font-medium">
             {s.useCasesTitle}
           </h2>
@@ -68,6 +72,8 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           )}
         </div>
       </section>
+
+      <Scenarios initial={SCENARIO[s.key]} />
 
       <ContactSection service={s.key} placement={`service_${s.key}`} />
 

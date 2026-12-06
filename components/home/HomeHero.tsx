@@ -8,6 +8,9 @@ import { ContactLink } from "@/components/analytics/ContactLink";
 import { usePrefersReducedMotion, useViewport } from "@/lib/hooks";
 import { selectService } from "@/lib/select";
 import { CTA_LABEL, site } from "@/lib/site";
+import { tools, type ToolId } from "@/content/integrations";
+
+const STRIP: ToolId[] = ["telegram", "instagram", "viber", "gmail", "sheets", "hubspot", "shopify", "whatsapp", "notion", "slack", "openai", "claude"];
 
 const CYCLE_MS = 2600;
 
@@ -34,7 +37,7 @@ export function HomeHero() {
 
   return (
     <section className="border-b border-line">
-      <div className="wrap grid items-center gap-y-10 pt-14 pb-14 md:pt-20 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-12 lg:gap-x-6 lg:py-10">
+      <div className="wrap grid items-center gap-y-10 pt-14 pb-14 md:pt-20 lg:min-h-[calc(84svh-4rem-73px)] lg:grid-cols-12 lg:gap-x-6 lg:py-10">
         <div className="lg:col-span-5">
           <h1 className="text-hero font-medium">
             <span className="block text-muted">Менше рутини.</span>
@@ -78,6 +81,24 @@ export function HomeHero() {
             })}
           </ul>
         </nav>
+      </div>
+
+      {/* The tools we connect, as on vercel.com's logo row — tools, not clients. */}
+      <div className="border-t border-line">
+        <div className="wrap flex flex-col gap-4 py-6 lg:flex-row lg:items-center lg:gap-10">
+          <p className="shrink-0 text-[13px] text-muted">Інтегруємо з вашими інструментами</p>
+          <ul className="grid flex-1 grid-cols-6 items-center gap-x-6 gap-y-4 lg:flex lg:justify-between">
+            {STRIP.map((id) => {
+              const t = tools[id];
+              return (
+                <li key={id} title={t.name} className="flex justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={t.logo} alt={t.name} width={22} height={22} className="logo-mono size-[22px]" loading="lazy" />
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -9,7 +9,7 @@ import { SELECT_EVENT } from "@/lib/select";
 
 /**
  * One panel instead of four cards: choose a service, see what it looks like
- * in practice. On small screens all four are shown in sequence.
+ * in practice. Small screens use horizontal pills instead of the side list.
  */
 export function Explorer() {
   const [active, setActive] = useState<ServiceKey>(services[0].key);
@@ -24,9 +24,9 @@ export function Explorer() {
 
   return (
     <section id="pryklady" aria-labelledby="pryklady-title" className="scroll-mt-16 border-b border-line">
-      <div className="wrap py-20 md:py-28">
+      <div className="wrap py-14 md:py-28">
         <h2 id="pryklady-title" className="max-w-[640px] text-h2 font-medium">
-          Як це виглядає на практиці
+          Чотири напрями, одна інженерна команда
         </h2>
 
         {/* Desktop: one panel with a service switcher */}
@@ -71,17 +71,30 @@ export function Explorer() {
           </div>
         </div>
 
-        {/* Mobile and tablet: all services in sequence */}
-        <div className="mt-10 space-y-6 lg:hidden">
-          {services.map((x) => (
-            <article key={x.key} className="border border-line">
-              <h3 className="border-b border-line px-5 py-5 text-[22px] leading-tight font-medium tracking-[-0.03em]">{x.title}</h3>
-              <div className="border-b border-line">
-                <ServiceGraphic kind={x.key} />
-              </div>
-              <Detail s={x} />
-            </article>
-          ))}
+        {/* Mobile and tablet: the same switcher as horizontal pills */}
+        <div className="mt-8 lg:hidden">
+          <div role="tablist" aria-label="Послуги" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0">
+            {services.map((x) => (
+              <button
+                key={x.key}
+                type="button"
+                role="tab"
+                aria-selected={x.key === active}
+                onClick={() => setActive(x.key)}
+                className={`h-10 shrink-0 rounded-full border px-4 text-[14px] whitespace-nowrap transition-colors ${
+                  x.key === active ? "border-fg bg-fg text-bg" : "border-line text-muted"
+                }`}
+              >
+                {x.title}
+              </button>
+            ))}
+          </div>
+          <article className="mt-4 border border-line">
+            <div className="border-b border-line">
+              <ServiceGraphic key={active} kind={active} />
+            </div>
+            <Detail s={s} />
+          </article>
         </div>
       </div>
     </section>
@@ -91,6 +104,7 @@ export function Explorer() {
 function Detail({ s }: { s: (typeof services)[number] }) {
   return (
     <div className="grid gap-6 px-5 py-7 sm:px-8 md:grid-cols-12 md:py-8">
+      <p className="text-[19px] leading-[1.45] tracking-[-0.015em] md:col-span-12">{s.line}</p>
       <ul className="space-y-3 md:col-span-8">
         {s.examples.map((e) => (
           <li key={e} className="flex gap-3 text-[16px] leading-[1.55]">
@@ -99,7 +113,7 @@ function Detail({ s }: { s: (typeof services)[number] }) {
           </li>
         ))}
       </ul>
-      <div className="md:col-span-4 md:text-right">
+      <div className="md:col-span-4 md:self-end md:text-right">
         <Link href={`/${s.slug}`} className="link">
           Детальніше <Arrow />
         </Link>

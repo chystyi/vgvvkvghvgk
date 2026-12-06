@@ -247,3 +247,59 @@
     transition-delay: 0s !important;
   }
 }
+
+/* Third-party logos rendered monochrome in the palette (no brand colours). */
+.logo-mono {
+  filter: brightness(0) invert(0.63);
+  transition: filter 0.35s var(--ease-out-soft);
+}
+.logo-mono-on {
+  filter: brightness(0) invert(0.93);
+}
+
+/* Calculator range inputs: a hairline track filled up to the value, square thumb. */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--color-fg) var(--p), var(--color-line) var(--p));
+}
+.range::-moz-range-track {
+  height: 2px;
+  background: var(--color-line);
+}
+.range::-moz-range-progress {
+  height: 2px;
+  background: var(--color-fg);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -8px;
+  background: var(--color-fg);
+  border: 4px solid var(--color-bg);
+  outline: 1px solid var(--color-fg);
+}
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--color-fg);
+  border: 3px solid var(--color-bg);
+  border-radius: 0;
+  outline: 1px solid var(--color-fg);
+}
+.range:focus-visible {
+  outline: none;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 2px;
+}

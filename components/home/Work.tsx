@@ -8,7 +8,7 @@ export function Work() {
   const [a, b, c] = caseSlots(3);
   return (
     <section id="roboty" aria-labelledby="roboty-title" className="scroll-mt-16 border-b border-line">
-      <div className="wrap py-20 md:py-28">
+      <div className="wrap py-14 md:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="roboty-title" className="text-h2 font-medium">
             Роботи

@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
 import { Explorer } from "@/components/home/Explorer";
 import { Work } from "@/components/home/Work";
+import { Integrations } from "@/components/home/Integrations";
+import { Scenarios } from "@/components/home/Scenarios";
+import { Calculator } from "@/components/home/Calculator";
+import { Studio } from "@/components/home/Studio";
 import { ContactSection } from "@/components/forms/ContactSection";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { organizationJsonLd, pageMetadata } from "@/lib/seo";
@@ -20,6 +24,10 @@ export default function HomePage() {
       <JsonLd data={organizationJsonLd()} />
       <HomeHero />
       <Explorer />
+      <Integrations />
+      <Scenarios />
+      <Calculator />
+      <Studio />
       <Work />
       <ContactSection placement="home_cta" />
     </>

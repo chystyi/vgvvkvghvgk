@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CONSENT_EVENT, getConsent, type Consent } from "./analytics";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
@@ -41,4 +41,24 @@ export function useHydrated() {
     () => true,
     () => false,
   );
+}
+
+/**
+ * Viewport state for animated graphics. `entered` flips once (used to play the
+ * intro), `visible` follows the element so looping motion can pause off-screen.
+ */
+export function useViewport<T extends Element>(threshold = 0.2) {
+  const ref = useRef<T>(null);
+  const [state, setState] = useState({ entered: false, visible: false });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => setState((s) => ({ entered: s.entered || e.isIntersecting, visible: e.isIntersecting })),
+      { threshold },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return [ref, state] as const;
 }

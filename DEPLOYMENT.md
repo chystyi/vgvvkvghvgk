@@ -64,7 +64,7 @@ Nothing has been purchased. After the founder chooses and buys the domain
    (negative for groups) to `TELEGRAM_CHAT_ID`. For a forum topic, also set
    `TELEGRAM_THREAD_ID`.
 
-Each lead arrives as one message with the name, contact, company, service,
+Each lead arrives as one message with the name, contact, service (taken from the page the form is on; "unsure" elsewhere),
 message, page, UTM tags and click IDs.
 
 **Webhook (optional, CRM / Make / n8n).** Set `LEAD_WEBHOOK_URL` (and
@@ -154,8 +154,8 @@ app/                      routes (clean Ukrainian URLs)
   polityka-konfidentsiinosti/
   api/lead/               inquiry endpoint
   api/meta/leadgen/       Meta Lead Ads webhook
-content/                  all copy & data (services, workflows, FAQ, cases)
-components/               UI (layout, home, service, cases, diagrams, forms, analytics)
+content/                  all copy & data (services, FAQ, cases)
+components/               UI (layout, home, service, cases, graphics, forms, analytics)
 lib/                      config, SEO, analytics, attribution, validation, server delivery
 brand/                    logo concepts + brand guide
 public/brand, public/logos  logo files; third-party integration logos

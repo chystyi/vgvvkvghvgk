@@ -49,14 +49,14 @@ export function validateLead(
   const contact = clean(r.contact, LIMITS.contact);
   const company = clean(r.company, LIMITS.company);
   const message = clean(r.message, LIMITS.message);
-  const service = (SERVICE_VALUES as readonly string[]).includes(r.service as string) ? (r.service as LeadService) : null;
+  // The service is captured from the page the form is on; anything else is "unsure".
+  const service: LeadService = (SERVICE_VALUES as readonly string[]).includes(r.service as string) ? (r.service as LeadService) : "unsure";
 
   const errors: Partial<Record<LeadField, string>> = {};
   if (name.length < 2) errors.name = "Вкажіть, як до вас звертатися.";
   if (!contact) errors.contact = "Вкажіть Telegram або номер телефону.";
   else if (!isValidContact(contact)) errors.contact = "Схоже, тут помилка. Приклад: @username або +380 67 123 45 67.";
-  if (!service) errors.service = "Оберіть напрям або «Ще не знаю».";
-  if (message.length < 5) errors.message = "Опишіть задачу хоча б одним реченням.";
+  if (message.length < 5) errors.message = "Опишіть завдання хоча б одним реченням.";
 
   if (Object.keys(errors).length) return { ok: false, errors };
 
@@ -78,7 +78,7 @@ export function validateLead(
       name,
       contact,
       company: company || undefined,
-      service: service!,
+      service,
       message,
       page: clean(r.page, 200) || undefined,
       attribution,

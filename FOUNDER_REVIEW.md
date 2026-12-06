@@ -55,5 +55,8 @@ builds never show these notes.
 
 ## Brand
 
-16. **Logo.** Concept A (a clock whose hands go from flat to rising) is used
-    provisionally. Compare it with B and C in `brand/concepts.html`.
+16. **Logo.** Redesigned: a disc (time) whose first quarter leaves as a red
+    square (value). Approve or request changes; see `brand/README.md` and
+    `public/brand/`. Earlier concepts A–C remain in `brand/concepts.html`.
+17. **Studio paragraph** on the homepage describes RTP as an independent
+    engineering studio and makes no claims about team size or history. Confirm the wording.

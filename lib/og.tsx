@@ -2,54 +2,49 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { LOGO_WIDTH, WORDMARK_DX, WORDMARK_PATH } from "./wordmark";
+import { MARK_DISC, MARK_SQUARE, discPath, squareRect } from "./mark";
 
 export const ogSize = { width: 1200, height: 630 };
 
-const fonts = Promise.all([
-  readFile(join(process.cwd(), "assets/fonts/Geist-SemiBold.ttf")),
-  readFile(join(process.cwd(), "assets/fonts/GeistMono-Regular.ttf")),
-]);
+const INK = "#090909";
+const RED = "#78464B";
+const LINE = "#EAEAEA";
 
-/** Open Graph card in the site's visual language: white, ink, one red accent. */
+const font = readFile(join(process.cwd(), "assets/fonts/Geist-SemiBold.ttf"));
+
+/** Open Graph card: the headline on the left, the mark as a large construction on the right. */
 export async function ogImage({ eyebrow, title }: { eyebrow: string; title: string }) {
-  const [sans, mono] = await fonts;
+  const sans = await font;
+  const cx = 930;
+  const cy = 330;
+  const r = 150;
+  const sq = squareRect(cx, cy, r, 20);
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#FFFFFF",
-          padding: "72px 80px",
-          borderLeft: "1px solid #E5E5E5",
-          fontFamily: "Geist",
-          color: "#101010",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <svg width={LOGO_WIDTH * 1.6} height={32 * 1.6} viewBox={`0 0 ${LOGO_WIDTH} 32`} fill="none">
-            <circle cx="16" cy="16" r="12.5" stroke="#101010" strokeWidth="3" />
-            <path d="M8.5 18H16L22.5 9.5" stroke="#8C4148" strokeWidth="3" strokeLinejoin="miter" />
-            <path transform={`translate(${WORDMARK_DX} 0)`} fill="#101010" d={WORDMARK_PATH} />
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#FFFFFF", fontFamily: "Geist", color: INK }}>
+        <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
+          {Array.from({ length: 31 }, (_, i) => (
+            <path key={`v${i}`} d={`M${i * 40} 0V630`} stroke={LINE} strokeWidth="1" />
+          ))}
+          {Array.from({ length: 16 }, (_, i) => (
+            <path key={`h${i}`} d={`M0 ${i * 40 + 30}H1200`} stroke={LINE} strokeWidth="1" />
+          ))}
+          <path d={discPath(cx, cy, r)} fill={INK} />
+          <rect x={sq.x} y={sq.y} width={sq.size} height={sq.size} fill={RED} />
+        </svg>
+        <div style={{ position: "absolute", left: 72, top: 64, display: "flex" }}>
+          <svg width={LOGO_WIDTH * 1.5} height={48} viewBox={`0 0 ${LOGO_WIDTH} 32`}>
+            <path d={MARK_DISC} fill={INK} />
+            <rect x={MARK_SQUARE.x} y={MARK_SQUARE.y} width={MARK_SQUARE.size} height={MARK_SQUARE.size} fill={RED} />
+            <path transform={`translate(${WORDMARK_DX} 0)`} fill={INK} d={WORDMARK_PATH} />
           </svg>
-          <div style={{ fontFamily: "Geist Mono", fontSize: 22, color: "#666666" }}>Routine to Profit</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontFamily: "Geist Mono", fontSize: 24, color: "#8C4148", marginBottom: 28 }}>{eyebrow}</div>
-          <div style={{ fontSize: 68, lineHeight: 1.04, letterSpacing: "-0.04em", maxWidth: 980 }}>{title}</div>
+        <div style={{ position: "absolute", left: 72, bottom: 72, width: 640, display: "flex", flexDirection: "column", background: "#FFFFFF", padding: "8px 8px 8px 0" }}>
+          <div style={{ fontSize: 26, color: "#666666", marginBottom: 20, letterSpacing: "-0.01em" }}>{eyebrow}</div>
+          <div style={{ fontSize: 64, lineHeight: 1.02, letterSpacing: "-0.045em" }}>{title}</div>
         </div>
-        <div style={{ display: "flex", height: 1, background: "#E5E5E5" }} />
       </div>
     ),
-    {
-      ...ogSize,
-      fonts: [
-        { name: "Geist", data: sans, weight: 600, style: "normal" },
-        { name: "Geist Mono", data: mono, weight: 400, style: "normal" },
-      ],
-    },
+    { ...ogSize, fonts: [{ name: "Geist", data: sans, weight: 600, style: "normal" }] },
   );
 }

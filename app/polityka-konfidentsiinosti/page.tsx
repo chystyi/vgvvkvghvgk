@@ -24,7 +24,7 @@ export default function PrivacyPage() {
       <div className="frame pt-14 pb-24 md:pt-20">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-3">
-            <p className="label">Редакція від {EDITION}</p>
+            <p className="text-[14px] text-muted">Редакція від {EDITION}</p>
           </div>
           <article className="prose-legal max-w-[720px] lg:col-span-8">
             <h1 className="text-h1 font-semibold">Політика конфіденційності</h1>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyView } from "@/components/cases/CaseStudyView";
-import { CtaSection } from "@/components/forms/CtaSection";
 import { allCases, caseBySlug } from "@/content/cases";
 import { pageMetadata } from "@/lib/seo";
 
@@ -30,10 +29,5 @@ export default async function CasePage({ params }: PageProps<"/keisy/[slug]">) {
   const { slug } = await params;
   const item = caseBySlug(slug);
   if (!item) notFound();
-  return (
-    <>
-      <CaseStudyView item={item} />
-      <CtaSection placement={`case_${item.slug}`} service={item.category} title="Хочете схоже рішення?" />
-    </>
-  );
+  return <CaseStudyView item={item} />;
 }

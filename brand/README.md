@@ -2,54 +2,51 @@
 
 ## Mark (primary, used on the site)
 
-**Concept A — "Routine → Profit clock".** A clock face whose hands draw a flat
-line (routine) that turns upward (profit). Time, automation and financial value
-in one geometric gesture, without a dollar sign or a literal chart.
+**Quarter → square.** A disc stands for time. Its first quarter (twelve to
+three on a clock) has left the circle and become a square: time taken out of
+routine and turned into value. There's no clock hands and no growth arrow; the
+idea lives in the construction itself.
 
-- Construction: 32-unit grid, ring r = 12.5, stroke 3, hands `M8.5 18 H16 L22.5 9.5`.
+- Construction (32-unit box, `lib/mark.ts`): disc centre (14.75, 17.25),
+  r = 11.75; square side = r, offset from the cut by a 2.5-unit gap along the diagonal.
+  The square deliberately has more area than the quarter it replaced.
+- The same geometry drives the hero graphic, the process glyphs and the Open Graph image.
 - Wordmark: "RTP" outlined from Geist SemiBold (cap height 16 units). No font needed.
-- Duo variant: ink ring + brand-red hand. Use red for the hand only, never the ring alone.
-- Minimum size: 16 px (favicon) for the mark, 64 px wide for the lockup.
-- Clear space: at least half the ring's diameter on every side.
+- Duo variant: ink disc + brand-red square. Red is used for the square only.
+- Minimum size: 16 px for the mark, 64 px wide for the lockup.
+- Clear space: at least the gap × 4 on every side.
 
 | File (`public/brand/`) | Use |
 | --- | --- |
-| `rtp-logo.svg` / `rtp-logo-duo.svg` | Primary lockup on light backgrounds |
+| `rtp-logo-duo.svg` | Primary lockup on light backgrounds |
+| `rtp-logo.svg` | Monochrome (ink) |
 | `rtp-logo-white.svg` | On ink / photos |
-| `rtp-logo-red.svg` | Single-colour brand applications |
-| `rtp-mark*.svg` | Avatars, favicon, small spaces (ink / red / white / duo) |
+| `rtp-logo-red.svg` | Single-colour muted-red applications |
+| `rtp-mark*.svg` | Standalone symbol (ink / duo / red / white) |
+| `rtp-mark-512.png` | Avatars (Telegram, Meta, Google) |
 | `rtp-wordmark.svg` | Text-only placements |
 | `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` | Browser icons (SVG adapts to dark mode) |
 
-## Alternative concepts (kept for founder review)
+## Earlier concepts (superseded, kept for reference)
 
-Open `brand/concepts.html` in a browser to compare all three side by side at
-large and favicon sizes.
-
-- **B — Hourglass → value** (`concepts/b-hourglass-value.svg`): the upper chamber
-  is outlined (time spent), the lower chamber is solid (value kept). The boldest
-  silhouette at 16 px; the risk is that hourglasses also read as "waiting".
-- **C — Steps & dial** (`concepts/c-steps-dial.svg`): two rising blocks finished
-  by a quarter-dial sweep. Readable, but closest to a generic chart icon.
-
-To switch the site to another concept, replace the two paths in
-`components/ui/Logo.tsx`, `lib/og.tsx`, `app/icon.svg`, and regenerate PNG/ICO.
+`brand/concepts.html` shows the first round: A — clock with a rising hand,
+B — hourglass, C — steps and dial. They were replaced in the redesign because
+they read as generic clock/chart icons. The current mark is `concepts/d-quarter-square.svg`.
 
 ## Colours
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| Ink | `#101010` | Text, primary buttons, mark |
+| Black | `#090909` | Text, primary buttons, mark, dark sections |
 | White | `#FFFFFF` | Background |
-| Brand red | `#8C4148` | Accent only: emphasis, active states, diagrams (7.1:1 on white — AA for all text) |
-| Neutral | `#F4F4F4` | Alternate section background, reserved surfaces |
-| Border | `#E5E5E5` | Hairlines |
+| Brand red | `#78464B` | One accent per composition (≈ 7.9:1 on white) |
+| Grid & borders | `#EAEAEA` | Hairlines and the 40-unit grid |
 | Secondary text | `#666666` | Supporting copy (5.7:1 on white) |
 
-Tailwind's default palette is disabled in `app/globals.css`, so only these colours exist in code.
+No gradients, glows, coloured shadows or extra hues. Tailwind's default palette
+is disabled in `app/globals.css`, so only these colours exist in code.
 
 ## Typography
 
-Geist Sans (interface, headings, body) and Geist Mono (indices, labels, diagrams),
-self-hosted from the `geist` package. Full Ukrainian coverage verified, including
-Ґ Є І Ї, the apostrophe ’ and ₴.
+Geist Sans, self-hosted from the `geist` package, with full Ukrainian coverage
+(Ґ Є І Ї, ’, ₴). Headlines: semibold, tight tracking (−0.045 to −0.055 em).

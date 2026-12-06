@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { CaseGrid } from "@/components/cases/CaseGrid";
-import { CtaSection } from "@/components/forms/CtaSection";
+import { CaseTile } from "@/components/cases/CaseTile";
+import { ContactSection } from "@/components/forms/ContactSection";
 import { ReviewNote } from "@/components/ui/ReviewNote";
-import { allCases } from "@/content/cases";
+import { allCases, caseSlots } from "@/content/cases";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Кейси",
+  title: "Роботи",
   description: "Проєкти RTP з автоматизації бізнес-процесів, AI-асистентів, автоматизації інтернет-магазинів та індивідуальної розробки.",
   path: "/keisy",
 });
@@ -16,24 +16,20 @@ export default function CasesPage() {
   return (
     <>
       <section>
-        <div className="frame pt-14 pb-16 md:pt-20 md:pb-20">
-          <p className="label">Кейси</p>
-          <h1 className="mt-8 max-w-[820px] text-h1 font-semibold">Проєкти, які ми можемо показати</h1>
-          <p className="mt-6 max-w-[620px] text-lead text-muted">
-            Що було на старті, що ми зробили і як це працює. Клієнтські впровадження, власні продукти й прототипи
-            позначені окремо.
-          </p>
+        <div className="frame pt-16 pb-14 md:pt-24 md:pb-20">
+          <h1 className="text-h1 font-semibold">Роботи</h1>
+          <p className="mt-6 max-w-[560px] text-lead text-muted">Що було на старті, що ми зробили і як це працює.</p>
           {allCases().length === 0 && (
             <ReviewNote>Кейси ще не додані. Наповніть content/cases.ts — сітка заповниться автоматично.</ReviewNote>
           )}
         </div>
       </section>
-      <section className="border-t border-line">
-        <div className="frame py-16 md:py-20">
-          <CaseGrid count={count} />
-        </div>
-      </section>
-      <CtaSection placement="cases_cta" title="Обговорімо ваш проєкт" />
+      <div className="frame-flush grid gap-px border-t border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        {caseSlots(count).map((c, i) => (
+          <CaseTile key={c?.slug ?? i} item={c} />
+        ))}
+      </div>
+      <ContactSection placement="cases_cta" />
     </>
   );
 }

@@ -1,44 +1,33 @@
-import { Reveal } from "@/components/ui/Reveal";
+import { ProcessGlyph } from "@/components/graphics/ProcessGlyph";
 
 export const processSteps = [
-  {
-    title: "Обговорюємо завдання",
-    body: "Ви розповідаєте, як зараз працює процес і що в ньому заважає. Ставимо питання, дивимося на сервіси, якими ви користуєтесь.",
-    get: "Розуміння, що можна автоматизувати і з чого почати.",
-  },
-  {
-    title: "Пропонуємо рішення",
-    body: "Описуємо, як працюватиме система: які сервіси з’єднуємо, що відбувається на кожному кроці, де залишається контроль людини.",
-    get: "Опис рішення з обсягом робіт, строками й вартістю.",
-  },
-  {
-    title: "Розробляємо та тестуємо",
-    body: "Будуємо поетапно і показуємо проміжні результати. Перед запуском перевіряємо систему на ваших реальних даних.",
-    get: "Робоче рішення, перевірене на ваших даних.",
-  },
-  {
-    title: "Впроваджуємо та підтримуємо",
-    body: "Запускаємо, пояснюємо команді, як усе працює, і стежимо за системою після запуску. Допрацьовуємо, коли змінюються процеси.",
-    get: "Інструкції, доступи й технічну підтримку.",
-  },
+  { title: "Аналіз", text: "Розбираємо процес і визначаємо, що дасть найбільший ефект." },
+  { title: "Розробка", text: "Будуємо рішення на ваших сервісах і даних." },
+  { title: "Запуск", text: "Тестуємо, переносимо в роботу й навчаємо команду." },
+  { title: "Підтримка", text: "Стежимо за роботою і розвиваємо систему разом із бізнесом." },
 ];
 
-export function Process() {
+/**
+ * Four stages as one composition: the circle fills a quarter at a time, the
+ * current quarter in red.
+ */
+export function Process({ title = "Як ми працюємо" }: { title?: string }) {
   return (
-    <ol className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
-      {processSteps.map((s, i) => (
-        <Reveal as="li" key={s.title} delay={i * 80} className="flex flex-col bg-white p-6 md:p-7">
-          <span className="font-mono text-[13px] text-brand">0{i + 1}</span>
-          <h3 className="mt-8 text-h3 font-semibold">{s.title}</h3>
-          <p className="mt-3 text-[15px] leading-[1.65] text-muted">{s.body}</p>
-          <div className="mt-auto pt-8">
-            <p className="border-t border-line pt-4 text-[14px] leading-[1.55]">
-              <span className="label mb-2 block">Ви отримуєте</span>
-              {s.get}
-            </p>
-          </div>
-        </Reveal>
-      ))}
-    </ol>
+    <section aria-labelledby="process-title" className="border-t border-line">
+      <div className="frame pt-20 pb-10 md:pt-28 md:pb-14">
+        <h2 id="process-title" className="text-h2 font-semibold">
+          {title}
+        </h2>
+      </div>
+      <ol className="frame-flush grid grid-cols-2 gap-px border-t border-line bg-line lg:grid-cols-4">
+        {processSteps.map((s, i) => (
+          <li key={s.title} className="bg-white px-5 pt-8 pb-9 sm:px-8 md:pt-12 md:pb-14 lg:px-10">
+            <ProcessGlyph step={i + 1} />
+            <h3 className="mt-8 text-h3 font-semibold">{s.title}</h3>
+            <p className="mt-3 max-w-[260px] text-[15.5px] leading-[1.55] text-muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

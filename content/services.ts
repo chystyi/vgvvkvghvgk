@@ -1,4 +1,3 @@
-import type { WorkflowId } from "./workflows";
 import type { FaqItem } from "./faq";
 
 export type ServiceSlug = "avtomatyzatsiia" | "ai-asystenty" | "internet-mahazyny" | "rozrobka";
@@ -13,8 +12,10 @@ export type Service = {
   title: string;
   /** One line for cards and the navigation menu. */
   short: string;
-  /** Concise commercial explanation for the homepage grid. */
+  /** Concise commercial explanation (service page intro, structured data). */
   card: string;
+  /** One sentence for the homepage composition. */
+  line: string;
   h1: string;
   lead: string;
   metaTitle: string;
@@ -23,7 +24,6 @@ export type Service = {
   situations: string[];
   useCasesTitle: string;
   useCases: { title: string; body: string }[];
-  workflows: WorkflowId[];
   deliverables: string[];
   /** Optional line under use cases, e.g. examples of platforms. */
   note?: string;
@@ -34,6 +34,7 @@ export const services: Service[] = [
   {
     slug: "avtomatyzatsiia",
     key: "automation",
+    line: "З’єднуємо CRM, таблиці, пошту й месенджери в одну систему — без ручного копіювання.",
     n: "01",
     title: "Автоматизація бізнес-процесів",
     short: "CRM, таблиці, пошта, месенджери й облік — в одній системі",
@@ -61,7 +62,6 @@ export const services: Service[] = [
       { title: "Синхронізація систем", body: "Контакти, статуси, залишки й оплати однакові в усіх сервісах." },
       { title: "Моніторинг операцій", body: "Сповіщення, коли щось іде не так: прострочене замовлення, неоплачений рахунок, збій інтеграції." },
     ],
-    workflows: ["zayavky", "dokumenty", "zvitnist"],
     deliverables: [
       "Налаштовану і протестовану автоматизацію на ваших сервісах",
       "Зрозумілу схему процесу: що, коли і куди передається",
@@ -90,6 +90,7 @@ export const services: Service[] = [
   {
     slug: "ai-asystenty",
     key: "ai",
+    line: "Боти й асистенти, які відповідають клієнтам і працюють на ваших даних.",
     n: "02",
     title: "AI-асистенти та чат-боти",
     short: "Telegram-боти й асистенти, що працюють з вашими даними",
@@ -116,7 +117,6 @@ export const services: Service[] = [
       { title: "Обробка даних з AI", body: "Класифікація звернень, розбір відгуків, структурування даних із листів і файлів." },
       { title: "AI-сценарії під задачу", body: "Ланцюжки з кількох кроків, де AI працює разом із вашими системами та людьми." },
     ],
-    workflows: ["pidtrymka", "dokumenty", "zayavky"],
     deliverables: [
       "Асистента, налаштованого на ваших матеріалах і правилах",
       "Підключення до CRM, бази знань чи облікової системи",
@@ -149,6 +149,7 @@ export const services: Service[] = [
   {
     slug: "internet-mahazyny",
     key: "ecommerce",
+    line: "Замовлення, залишки, оплати й доставка — один узгоджений процес.",
     n: "03",
     title: "Автоматизація інтернет-магазинів",
     short: "Замовлення, залишки, доставка й сповіщення клієнтам",
@@ -177,7 +178,6 @@ export const services: Service[] = [
       { title: "Маркетплейси", body: "Вивантаження товарів, прийом замовлень і оновлення статусів." },
     ],
     note: "Працюємо з платформами, які мають API, наприклад: Хорошоп, Prom.ua, Rozetka, KeyCRM, SalesDrive, Нова пошта, Укрпошта, Checkbox.",
-    workflows: ["zamovlennia", "zvitnist", "pidtrymka"],
     deliverables: [
       "Єдиний потік замовлень з усіх каналів продажу",
       "Автоматичні статуси та сповіщення клієнтам",
@@ -206,6 +206,7 @@ export const services: Service[] = [
   {
     slug: "rozrobka",
     key: "development",
+    line: "Вебзастосунки, кабінети й внутрішні системи під ваші процеси.",
     n: "04",
     title: "Індивідуальна розробка",
     short: "Внутрішні системи, дашборди, кабінети й вебзастосунки",
@@ -233,7 +234,6 @@ export const services: Service[] = [
       { title: "Обробка медіа", body: "Автоматична обробка відео, зображень і аудіо: конвертація, нарізка, розпізнавання, публікація." },
       { title: "Спеціалізовані інструменти", body: "Невеликі інструменти під конкретну задачу вашої команди." },
     ],
-    workflows: ["zvitnist", "dokumenty"],
     deliverables: [
       "Зрозумілий опис рішення та архітектури до старту розробки",
       "Робочий застосунок, протестований і розгорнутий",

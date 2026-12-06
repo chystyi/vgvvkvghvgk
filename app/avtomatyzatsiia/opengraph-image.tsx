@@ -8,5 +8,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default async function Image() {
-  return ogImage({ eyebrow: `${s.n} / ${s.title}`, title: s.h1 });
+  return ogImage({ eyebrow: s.title, title: s.h1 });
 }

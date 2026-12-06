@@ -1,32 +1,36 @@
 import { WORDMARK_DX, WORDMARK_PATH, LOGO_WIDTH } from "@/lib/wordmark";
+import { MARK_DISC, MARK_SQUARE } from "@/lib/mark";
 
-/** The RTP mark: a clock whose hands draw a flat line (routine) turning upward (profit). */
-export function Mark({ className, accent = false }: { className?: string; accent?: boolean }) {
+type Props = { className?: string; accent?: boolean };
+
+function Shapes({ accent }: { accent: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
-      <circle cx="16" cy="16" r="12.5" stroke="currentColor" strokeWidth="3" />
-      <path
-        d="M8.5 18H16L22.5 9.5"
-        stroke={accent ? "var(--color-brand)" : "currentColor"}
-        strokeWidth="3"
-        strokeLinejoin="miter"
-        strokeMiterlimit="8"
+    <>
+      <path d={MARK_DISC} fill="currentColor" />
+      <rect
+        x={MARK_SQUARE.x}
+        y={MARK_SQUARE.y}
+        width={MARK_SQUARE.size}
+        height={MARK_SQUARE.size}
+        fill={accent ? "var(--color-brand)" : "currentColor"}
       />
+    </>
+  );
+}
+
+/** The RTP mark: a quarter of the circle (time) leaves it as a square (value). */
+export function Mark({ className, accent = false }: Props) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+      <Shapes accent={accent} />
     </svg>
   );
 }
 
-export function Logo({ className, accent = false }: { className?: string; accent?: boolean }) {
+export function Logo({ className, accent = false }: Props) {
   return (
-    <svg viewBox={`0 0 ${LOGO_WIDTH} 32`} className={className} role="img" aria-label="RTP" fill="none">
-      <circle cx="16" cy="16" r="12.5" stroke="currentColor" strokeWidth="3" />
-      <path
-        d="M8.5 18H16L22.5 9.5"
-        stroke={accent ? "var(--color-brand)" : "currentColor"}
-        strokeWidth="3"
-        strokeLinejoin="miter"
-        strokeMiterlimit="8"
-      />
+    <svg viewBox={`0 0 ${LOGO_WIDTH} 32`} className={className} role="img" aria-label="RTP">
+      <Shapes accent={accent} />
       <path transform={`translate(${WORDMARK_DX} 0)`} fill="currentColor" d={WORDMARK_PATH} />
     </svg>
   );

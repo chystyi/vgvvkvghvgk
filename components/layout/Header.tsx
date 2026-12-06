@@ -67,9 +67,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white">
-      <div className="frame flex h-16 items-center justify-between gap-6">
+      <div className="frame flex h-14 items-center justify-between gap-6">
         <Link href="/" aria-label="RTP — на головну" className="-m-1 p-1 text-ink">
-          <Logo className="h-[26px] w-auto" accent />
+          <Logo className="h-[24px] w-auto" accent />
         </Link>
 
         <nav aria-label="Основна навігація" className="hidden flex-1 items-center gap-1 md:flex">
@@ -79,7 +79,7 @@ export function Header() {
               aria-expanded={servicesOpen}
               aria-controls={panelId}
               onClick={() => setServicesOpen((o) => !o)}
-              className={`flex h-9 items-center gap-1.5 rounded-md px-3 text-[14px] transition-colors hover:text-ink ${
+              className={`flex h-9 items-center gap-1.5 px-3 text-[14px] transition-colors hover:text-ink ${
                 onServicePage || servicesOpen ? "text-ink" : "text-muted"
               }`}
             >
@@ -93,21 +93,15 @@ export function Header() {
               hidden={!servicesOpen}
               className="absolute top-full left-0 pt-2"
             >
-              <ul className="w-[440px] overflow-hidden rounded-lg border border-line bg-white p-1.5 shadow-[0_12px_32px_rgba(16,16,16,0.08)]">
+              <ul className="w-[400px] border border-line bg-white shadow-[0_16px_40px_rgba(9,9,9,0.08)]">
                 {services.map((s) => (
-                  <li key={s.slug}>
-                    <Link
-                      href={`/${s.slug}`}
-                      className="group grid grid-cols-[28px_1fr] gap-x-2 rounded-md px-3 py-3 transition-colors hover:bg-mist"
-                    >
-                      <span className="label pt-[3px] text-brand">{s.n}</span>
+                  <li key={s.slug} className="border-b border-line last:border-b-0">
+                    <Link href={`/${s.slug}`} className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-ink/[0.03]">
                       <span>
-                        <span className="flex items-center gap-1.5 text-[14px] font-medium text-ink">
-                          {s.title}
-                          <Arrow />
-                        </span>
+                        <span className="block text-[14px] font-medium text-ink">{s.title}</span>
                         <span className="mt-1 block text-[13px] leading-snug text-muted">{s.short}</span>
                       </span>
+                      <Arrow />
                     </Link>
                   </li>
                 ))}
@@ -118,7 +112,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex h-9 items-center rounded-md px-3 text-[14px] transition-colors hover:text-ink ${
+              className={`flex h-9 items-center px-3 text-[14px] transition-colors hover:text-ink ${
                 isActive(item.href) ? "text-ink" : "text-muted"
               }`}
               aria-current={isActive(item.href) ? "page" : undefined}
@@ -151,25 +145,25 @@ export function Header() {
       <div
         id={mobileId}
         hidden={!menuOpen}
-        className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-line bg-white md:hidden"
+        className="fixed inset-x-0 top-14 bottom-0 overflow-y-auto border-t border-line bg-white md:hidden"
       >
         <nav aria-label="Мобільна навігація" className="frame flex min-h-full flex-col py-6">
-          <p className="label mb-3">Послуги</p>
-          <ul className="border-t border-line">
-            {services.map((s) => (
-              <li key={s.slug} className="border-b border-line">
-                <Link href={`/${s.slug}`} onClick={() => setMenuOpen(false)} className="flex items-baseline gap-3 py-4 text-[18px] font-medium tracking-[-0.01em]">
-                  <span className="label text-brand">{s.n}</span>
-                  {s.title}
+          <ul>
+            {nav.slice(1).map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} onClick={() => setMenuOpen(false)} className="block py-2 text-[34px] leading-[1.15] font-semibold tracking-[-0.04em]">
+                  {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <ul className="mt-8 space-y-1">
-            {nav.slice(1).map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} onClick={() => setMenuOpen(false)} className="block py-2 text-[22px] font-medium tracking-[-0.02em]">
-                  {item.label}
+          <p className="mt-10 mb-2 text-[14px] text-muted">Послуги</p>
+          <ul className="border-t border-line">
+            {services.map((s) => (
+              <li key={s.slug} className="border-b border-line">
+                <Link href={`/${s.slug}`} onClick={() => setMenuOpen(false)} className="flex items-center justify-between gap-3 py-4 text-[17px] font-medium tracking-[-0.015em]">
+                  {s.title}
+                  <Arrow />
                 </Link>
               </li>
             ))}

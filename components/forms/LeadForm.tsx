@@ -16,8 +16,8 @@ const FIELDS: LeadField[] = ["name", "contact", "message"];
 
 /**
  * First-contact form: three visible fields. The service comes from the page
- * (service landing pages) and is never asked. Designed for the dark contact
- * section; works on white too.
+ * (service landing pages) and is never asked. Designed for the contact
+ * section.
  */
 export function LeadForm({ service, placement }: { service?: ServiceKey; placement: string }) {
   const uid = useId();
@@ -105,7 +105,7 @@ export function LeadForm({ service, placement }: { service?: ServiceKey; placeme
         <p ref={successRef} tabIndex={-1} className="mt-8 text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.04em] outline-none">
           Дякуємо. Заявку отримано.
         </p>
-        <p className="mt-4 max-w-[420px] text-[16px] leading-[1.6] opacity-60">Ми зв’яжемося з вами найближчим часом.</p>
+        <p className="mt-4 max-w-[420px] text-[16px] leading-[1.6] text-muted">Ми зв’яжемося з вами найближчим часом.</p>
       </div>
     );
   }
@@ -125,11 +125,11 @@ export function LeadForm({ service, placement }: { service?: ServiceKey; placeme
       </p>
     ) : null;
 
-  const label = "block text-[14px] opacity-60";
+  const label = "mb-2 block text-[14px] text-muted";
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="relative">
-      <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${uid}-name`} className={label}>
             Ваше ім’я
@@ -159,7 +159,7 @@ export function LeadForm({ service, placement }: { service?: ServiceKey; placeme
           </label>
           <textarea
             {...fieldProps("message")}
-            className="field min-h-[96px] resize-none"
+            className="field min-h-[120px] resize-y"
             rows={3}
             maxLength={LIMITS.message}
             value={values.message}
@@ -178,7 +178,7 @@ export function LeadForm({ service, placement }: { service?: ServiceKey; placeme
       </div>
 
       {status === "error" && (
-        <p role="alert" className="form-error mt-8 text-[14px] leading-[1.55]">
+        <p role="alert" className="form-error mt-6 text-[14px] leading-[1.55]">
           {serverMessage ?? "Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у "}
           {!serverMessage && (
             <ContactLink method="telegram" href={site.telegramUrl} placement={`${placement}_error`} className="font-medium underline underline-offset-4">
@@ -189,14 +189,14 @@ export function LeadForm({ service, placement }: { service?: ServiceKey; placeme
         </p>
       )}
 
-      <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <button type="submit" className="form-submit btn h-13 px-7 disabled:opacity-60" disabled={status === "submitting"}>
+      <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <button type="submit" className="btn-primary disabled:opacity-60" disabled={status === "submitting"}>
           {status === "submitting" ? "Надсилаємо…" : "Надіслати заявку"}
           {status !== "submitting" && <Arrow />}
         </button>
-        <p className="max-w-[300px] text-[13px] leading-[1.5] opacity-60">
+        <p className="max-w-[300px] text-[13px] leading-[1.5] text-muted">
           Надсилаючи заявку, ви погоджуєтесь з{" "}
-          <Link href="/polityka-konfidentsiinosti" className="underline underline-offset-2">
+          <Link href="/polityka-konfidentsiinosti" className="underline underline-offset-2 hover:text-fg">
             політикою конфіденційності
           </Link>
           .

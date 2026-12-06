@@ -21,13 +21,13 @@ export default function PrivacyPage() {
 
   return (
     <section>
-      <div className="frame pt-14 pb-24 md:pt-20">
+      <div className="wrap pt-14 pb-24 md:pt-20">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <p className="text-[14px] text-muted">Редакція від {EDITION}</p>
           </div>
           <article className="prose-legal max-w-[720px] lg:col-span-8">
-            <h1 className="text-h1 font-semibold">Політика конфіденційності</h1>
+            <h1 className="text-h1 font-medium">Політика конфіденційності</h1>
             <p className="mt-8 text-lead text-muted">
               Ця політика пояснює, які персональні дані збирає сайт {site.url.replace(/^https?:\/\//, "")}, навіщо ми їх
               використовуємо і як ви можете ними керувати. Ми обробляємо дані відповідно до Закону України «Про захист

@@ -30,12 +30,12 @@ export function ConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Налаштування cookie"
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-[560px] border border-line bg-white p-5 shadow-[0_8px_30px_rgba(9,9,9,0.08)] sm:inset-x-auto sm:right-5 sm:bottom-5"
+      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-[560px] rounded-lg border border-line bg-surface p-5 sm:inset-x-auto sm:right-5 sm:bottom-5"
     >
-      <p className="text-[14px] leading-[1.6] text-ink">
+      <p className="text-[14px] leading-[1.6] text-fg">
         Ми використовуємо аналітичні та рекламні cookie (Google, Meta), щоб розуміти, звідки приходять відвідувачі, і
         оцінювати рекламу. Вони вмикаються лише з вашої згоди.{" "}
-        <Link href="/polityka-konfidentsiinosti#cookie" className="underline underline-offset-4 hover:text-brand">
+        <Link href="/polityka-konfidentsiinosti#cookie" className="underline underline-offset-4 hover:text-muted">
           Докладніше
         </Link>
       </p>

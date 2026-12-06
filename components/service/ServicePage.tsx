@@ -1,111 +1,89 @@
 import Link from "next/link";
 import { services, serviceBySlug, type ServiceSlug } from "@/content/services";
-import { caseSlots } from "@/content/cases";
 import { ServiceGraphic } from "@/components/graphics/ServiceGraphic";
-import { CaseTile } from "@/components/cases/CaseTile";
 import { ContactSection } from "@/components/forms/ContactSection";
 import { CtaLink } from "@/components/layout/CtaLink";
 import { ContactLink } from "@/components/analytics/ContactLink";
-import { SectionHead } from "@/components/ui/SectionHead";
-import { Faq, faqJsonLd } from "@/components/ui/Faq";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Arrow } from "@/components/ui/Arrow";
 import { ReviewNote } from "@/components/ui/ReviewNote";
 import { CTA_LABEL, site } from "@/lib/site";
 import { serviceJsonLd } from "@/lib/seo";
 
-/** Independent landing page for one service — suitable as an ad destination. */
+/** Independent landing page for one service — an ad destination. */
 export function ServicePage({ slug }: { slug: ServiceSlug }) {
   const s = serviceBySlug(slug);
   const others = services.filter((o) => o.slug !== slug);
-  const slots = caseSlots(2, (c) => c.category === s.key);
+  const odd = s.useCases.length % 2 === 1;
 
   return (
     <>
       <JsonLd data={serviceJsonLd(s)} />
-      <JsonLd data={faqJsonLd(s.faq)} />
 
-      {/* Hero: headline and graphic share one row */}
-      <section>
-        <div className="frame-flush grid gap-px bg-line lg:grid-cols-2">
-          <div className="flex flex-col bg-white px-5 pt-14 pb-12 sm:px-8 md:pt-20 lg:px-10 lg:pb-14">
-            <Link href="/#posluhy" className="text-[14px] text-muted hover:text-ink">
+      <section className="border-b border-line">
+        <div className="wrap grid items-center gap-y-10 pt-14 pb-14 md:pt-20 lg:min-h-[calc(88svh-4rem)] lg:grid-cols-12 lg:gap-x-10 lg:py-12">
+          <div className="lg:col-span-5">
+            <p className="flex items-center gap-2.5 text-[14px] text-muted">
+              <span className="size-2 bg-brand" aria-hidden="true" />
               {s.title}
-            </Link>
-            <h1 className="mt-6 text-h1 font-semibold">{s.h1}</h1>
-            <p className="mt-6 max-w-[520px] text-lead text-muted">{s.card}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row lg:mt-auto lg:pt-12">
+            </p>
+            <h1 className="mt-6 text-h1 font-medium">{s.h1}</h1>
+            <p className="mt-6 max-w-[480px] text-lead text-muted">{s.card}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
               <CtaLink className="btn-primary" placement={`service_${s.key}_hero`}>
                 {CTA_LABEL}
               </CtaLink>
               <ContactLink method="telegram" href={site.telegramUrl} placement={`service_${s.key}_hero`} className="btn-secondary">
-                Написати в Telegram
+                Telegram
               </ContactLink>
             </div>
           </div>
-          <div className="relative aspect-[4/3] bg-white lg:aspect-auto">
-            <ServiceGraphic kind={s.key} fill className="absolute inset-0" />
+          <div className="-mx-5 sm:mx-0 lg:col-span-7">
+            <ServiceGraphic kind={s.key} />
           </div>
         </div>
       </section>
 
-      {/* Practical applications: an editorial list, not a wall of cards */}
-      <section aria-labelledby="use-title" className="border-t border-line">
-        <SectionHead id="use-title" title={s.useCasesTitle} />
-        <ul className="frame border-t border-line">
-          {s.useCases.map((u) => (
-            <li key={u.title} className="grid gap-2 border-b border-line py-6 last:border-b-0 md:grid-cols-12 md:gap-8 md:py-7">
-              <h3 className="text-[19px] leading-snug font-semibold tracking-[-0.025em] md:col-span-5 lg:col-span-4">{u.title}</h3>
-              <p className="max-w-[620px] text-[16px] leading-[1.6] text-muted md:col-span-7 lg:col-span-8">{u.body}</p>
-            </li>
-          ))}
-        </ul>
-        {s.note && (
-          <div className="frame pb-10">
-            <p className="text-[14px] text-muted">{s.note}</p>
-            <ReviewNote>Підтвердьте перелік платформ — показуємо лише ті, з якими готові працювати.</ReviewNote>
-          </div>
-        )}
-      </section>
-
-      {/* Future case studies in this direction */}
-      <section aria-labelledby="cases-title" className="border-t border-line">
-        <SectionHead
-          id="cases-title"
-          title="Роботи в цьому напрямі"
-          aside={
-            <Link href="/keisy" className="link">
-              Усі роботи <Arrow />
-            </Link>
-          }
-        />
-        <div className="frame-flush grid gap-px border-t border-line bg-line sm:grid-cols-2">
-          {slots.map((c, i) => (
-            <CaseTile key={c?.slug ?? i} item={c} />
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="faq-title" className="border-t border-line">
-        <div className="frame grid gap-8 pt-20 pb-20 md:pt-28 md:pb-28 lg:grid-cols-12">
-          <h2 id="faq-title" className="text-h2 font-semibold lg:col-span-4">
-            Питання
+      <section aria-labelledby="use-title" className="border-b border-line">
+        <div className="wrap py-20 md:py-28">
+          <h2 id="use-title" className="text-h2 font-medium">
+            {s.useCasesTitle}
           </h2>
-          <div className="lg:col-span-8">
-            <Faq items={s.faq} />
-          </div>
+          <ul className="mt-12 grid border-t border-l border-line md:grid-cols-2">
+            {s.useCases.map((u, i) => (
+              <li
+                key={u.title}
+                className={`border-r border-b border-line p-6 sm:p-8 ${odd && i === s.useCases.length - 1 ? "md:col-span-2" : ""}`}
+              >
+                <h3 className="text-[19px] leading-snug font-medium tracking-[-0.02em]">{u.title}</h3>
+                <p className="mt-2 max-w-[520px] text-[15.5px] leading-[1.6] text-muted">{u.body}</p>
+              </li>
+            ))}
+          </ul>
+          {s.note && (
+            <>
+              <p className="mt-6 text-[14px] text-muted">{s.note}</p>
+              <ReviewNote>Підтвердьте перелік платформ — показуємо лише ті, з якими готові працювати.</ReviewNote>
+            </>
+          )}
         </div>
       </section>
 
       <ContactSection service={s.key} placement={`service_${s.key}`} />
 
-      <nav aria-label="Інші послуги" className="frame-flush grid gap-px bg-line md:grid-cols-3">
-        {others.map((o) => (
-          <Link key={o.slug} href={`/${o.slug}`} className="group flex items-center justify-between gap-4 bg-white px-5 py-7 sm:px-8 lg:px-10">
-            <span className="text-[16px] font-medium tracking-[-0.015em]">{o.title}</span>
-            <Arrow />
-          </Link>
-        ))}
+      <nav aria-label="Інші послуги" className="border-b border-line">
+        <div className="wrap grid md:grid-cols-3">
+          {others.map((o, i) => (
+            <Link
+              key={o.slug}
+              href={`/${o.slug}`}
+              className={`group flex items-center justify-between gap-4 border-line py-7 text-muted transition-colors hover:text-fg max-md:border-b max-md:last:border-b-0 ${i > 0 ? "md:border-l md:pl-8" : ""} ${i < 2 ? "md:pr-8" : ""}`}
+            >
+              <span className="text-[16px] font-medium tracking-[-0.015em]">{o.title}</span>
+              <Arrow />
+            </Link>
+          ))}
+        </div>
       </nav>
     </>
   );

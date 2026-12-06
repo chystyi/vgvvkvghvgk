@@ -58,5 +58,6 @@ builds never show these notes.
 16. **Logo.** Redesigned: a disc (time) whose first quarter leaves as a red
     square (value). Approve or request changes; see `brand/README.md` and
     `public/brand/`. Earlier concepts A–C remain in `brand/concepts.html`.
-17. **Studio paragraph** on the homepage describes RTP as an independent
-    engineering studio and makes no claims about team size or history. Confirm the wording.
+17. **Dark redesign.** FAQ, process and "about" sections were removed from the
+    pages by design. The FAQ texts are kept in `content/` and can be brought back.
+    The homepage examples per service (`content/services.ts → examples`) need a quick check.

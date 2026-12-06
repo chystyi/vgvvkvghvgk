@@ -33,20 +33,22 @@ idea lives in the construction itself.
 B — hourglass, C — steps and dial. They were replaced in the redesign because
 they read as generic clock/chart icons. The current mark is `concepts/d-quarter-square.svg`.
 
-## Colours
+## Colours (dark-first)
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| Black | `#090909` | Text, primary buttons, mark, dark sections |
-| White | `#FFFFFF` | Background |
-| Brand red | `#78464B` | One accent per composition (≈ 7.9:1 on white) |
-| Grid & borders | `#EAEAEA` | Hairlines and the 40-unit grid |
-| Secondary text | `#666666` | Supporting copy (5.7:1 on white) |
+| Background | `#000000` | Every page; no white sections |
+| Surface | `#0A0A0A` | Panels, inputs, reserved case positions |
+| Border | `#262626` | Structural hairlines and the isometric grid |
+| Text | `#EDEDED` | Primary text, mark, wireframe edges |
+| Secondary text | `#A1A1A1` | Supporting copy |
+| Brand red | `#78464B` | Only inside the RTP graphics (the block that left the disc) and active markers |
 
-No gradients, glows, coloured shadows or extra hues. Tailwind's default palette
-is disabled in `app/globals.css`, so only these colours exist in code.
+No gradients, glows, glass or extra hues. On dark backgrounds use
+`rtp-logo-white.svg` / `rtp-mark-white.svg` (with the red square kept from the
+duo variant where possible).
 
 ## Typography
 
 Geist Sans, self-hosted from the `geist` package, with full Ukrainian coverage
-(Ґ Є І Ї, ’, ₴). Headlines: semibold, tight tracking (−0.045 to −0.055 em).
+(Ґ Є І Ї, ’, ₴). Headlines: medium weight, tight tracking (−0.045 to −0.055 em).

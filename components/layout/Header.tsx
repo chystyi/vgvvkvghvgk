@@ -66,21 +66,21 @@ export function Header() {
   const onServicePage = services.some((s) => pathname === `/${s.slug}`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white">
-      <div className="frame flex h-14 items-center justify-between gap-6">
-        <Link href="/" aria-label="RTP — на головну" className="-m-1 p-1 text-ink">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg">
+      <div className="wrap flex h-16 items-center justify-between gap-6">
+        <Link href="/" aria-label="RTP — на головну" className="-m-1 p-1 text-fg">
           <Logo className="h-[24px] w-auto" accent />
         </Link>
 
-        <nav aria-label="Основна навігація" className="hidden flex-1 items-center gap-1 md:flex">
+        <nav aria-label="Основна навігація" className="hidden flex-1 items-center gap-1 pl-4 md:flex">
           <div ref={servicesRef} className="relative" onMouseEnter={hoverOpen} onMouseLeave={hoverClose}>
             <button
               type="button"
               aria-expanded={servicesOpen}
               aria-controls={panelId}
               onClick={() => setServicesOpen((o) => !o)}
-              className={`flex h-9 items-center gap-1.5 px-3 text-[14px] transition-colors hover:text-ink ${
-                onServicePage || servicesOpen ? "text-ink" : "text-muted"
+              className={`flex h-9 items-center gap-1.5 rounded-full px-3 text-[14px] transition-colors hover:text-fg ${
+                onServicePage || servicesOpen ? "text-fg" : "text-muted"
               }`}
             >
               Послуги
@@ -93,12 +93,12 @@ export function Header() {
               hidden={!servicesOpen}
               className="absolute top-full left-0 pt-2"
             >
-              <ul className="w-[400px] border border-line bg-white shadow-[0_16px_40px_rgba(9,9,9,0.08)]">
+              <ul className="w-[400px] overflow-hidden rounded-lg border border-line bg-surface">
                 {services.map((s) => (
                   <li key={s.slug} className="border-b border-line last:border-b-0">
-                    <Link href={`/${s.slug}`} className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-ink/[0.03]">
+                    <Link href={`/${s.slug}`} className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-bg">
                       <span>
-                        <span className="block text-[14px] font-medium text-ink">{s.title}</span>
+                        <span className="block text-[14px] font-medium text-fg">{s.title}</span>
                         <span className="mt-1 block text-[13px] leading-snug text-muted">{s.short}</span>
                       </span>
                       <Arrow />
@@ -112,8 +112,8 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex h-9 items-center px-3 text-[14px] transition-colors hover:text-ink ${
-                isActive(item.href) ? "text-ink" : "text-muted"
+              className={`flex h-9 items-center rounded-full px-3 text-[14px] transition-colors hover:text-fg ${
+                isActive(item.href) ? "text-fg" : "text-muted"
               }`}
               aria-current={isActive(item.href) ? "page" : undefined}
             >
@@ -135,8 +135,8 @@ export function Header() {
             onClick={() => setMenuOpen((o) => !o)}
           >
             <span className="relative block h-3 w-5" aria-hidden="true">
-              <span className={`absolute left-0 h-[1.5px] w-full bg-ink transition-transform duration-300 ${menuOpen ? "top-1/2 rotate-45" : "top-0"}`} />
-              <span className={`absolute left-0 h-[1.5px] w-full bg-ink transition-transform duration-300 ${menuOpen ? "top-1/2 -rotate-45" : "top-full"}`} />
+              <span className={`absolute left-0 h-[1.5px] w-full bg-fg transition-transform duration-300 ${menuOpen ? "top-1/2 rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 h-[1.5px] w-full bg-fg transition-transform duration-300 ${menuOpen ? "top-1/2 -rotate-45" : "top-full"}`} />
             </span>
           </button>
         </div>
@@ -145,13 +145,13 @@ export function Header() {
       <div
         id={mobileId}
         hidden={!menuOpen}
-        className="fixed inset-x-0 top-14 bottom-0 overflow-y-auto border-t border-line bg-white md:hidden"
+        className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-line bg-bg md:hidden"
       >
-        <nav aria-label="Мобільна навігація" className="frame flex min-h-full flex-col py-6">
+        <nav aria-label="Мобільна навігація" className="wrap flex min-h-full flex-col py-6">
           <ul>
             {nav.slice(1).map((item) => (
               <li key={item.href}>
-                <Link href={item.href} onClick={() => setMenuOpen(false)} className="block py-2 text-[34px] leading-[1.15] font-semibold tracking-[-0.04em]">
+                <Link href={item.href} onClick={() => setMenuOpen(false)} className="block py-2 text-[34px] leading-[1.15] font-medium tracking-[-0.04em]">
                   {item.label}
                 </Link>
               </li>

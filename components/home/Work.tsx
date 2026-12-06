@@ -1,31 +1,28 @@
 import Link from "next/link";
 import { caseSlots } from "@/content/cases";
 import { CaseTile } from "@/components/cases/CaseTile";
-import { SectionHead } from "@/components/ui/SectionHead";
 import { Arrow } from "@/components/ui/Arrow";
 
-/**
- * Selected work: one large featured position and two secondary ones. Until the
- * founder adds case studies the positions stay as plain reserved surfaces.
- */
+/** Three featured positions; plain dark surfaces until real cases are added. */
 export function Work() {
   const [a, b, c] = caseSlots(3);
   return (
-    <section id="roboty" aria-labelledby="roboty-title" className="scroll-mt-14 border-t border-line">
-      <SectionHead
-        id="roboty-title"
-        title="Вибрані роботи"
-        aside={
-          <Link href="/keisy" className="link">
+    <section id="roboty" aria-labelledby="roboty-title" className="scroll-mt-16 border-b border-line">
+      <div className="wrap py-20 md:py-28">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 id="roboty-title" className="text-h2 font-medium">
+            Роботи
+          </h2>
+          <Link href="/keisy" className="link text-muted hover:text-fg">
             Усі роботи <Arrow />
           </Link>
-        }
-      />
-      <div className="frame-flush grid gap-px border-t border-line bg-line lg:grid-cols-12">
-        <CaseTile item={a} size="lg" className="lg:col-span-8" />
-        <div className="grid gap-px sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
-          <CaseTile item={b} />
-          <CaseTile item={c} />
+        </div>
+        <div className="mt-12 grid gap-4 lg:grid-cols-12 lg:gap-6">
+          <CaseTile item={a} size="lg" className="lg:col-span-7" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-6">
+            <CaseTile item={b} />
+            <CaseTile item={c} />
+          </div>
         </div>
       </div>
     </section>

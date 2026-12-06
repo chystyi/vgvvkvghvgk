@@ -51,7 +51,6 @@ export const legalEntity: null | {
 export const nav = [
   { href: "/#posluhy", label: "Послуги" },
   { href: "/keisy", label: "Роботи" },
-  { href: "/#studiia", label: "Студія" },
   { href: "/kontakty", label: "Контакти" },
 ] as const;
 

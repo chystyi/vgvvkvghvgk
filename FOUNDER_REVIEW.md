@@ -68,5 +68,7 @@ builds never show these notes.
     options with a "not a partnership" note. Remove any you don't want to offer.
 19. **Scenarios** (`content/scenarios.ts`) are labelled as illustrations, not client
     projects. Check the step wording.
-20. **Calculator defaults**: 5 people, 8 h/week, 200 ₴/h, 50 % automatable;
-    4.33 weeks/month. Adjust in `components/home/Calculator.tsx` if needed.
+20. **Calculator defaults**: 5 people, 8 h/week, 200 ₴/h, 4.33 weeks/month.
+    The automatable share is not asked directly (visitors can't know it); they
+    pick the kind of routine instead: data transfer ≈60 %, mixed ≈40 % (default),
+    many judgement calls ≈20 %. Confirm these working assumptions. Adjust in `components/home/Calculator.tsx` if needed.

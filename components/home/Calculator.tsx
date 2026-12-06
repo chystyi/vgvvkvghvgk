@@ -15,18 +15,28 @@ const WEEKS_PER_MONTH = 4.33;
 
 const nf = new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 });
 
-type Field = { key: "people" | "hours" | "rate" | "share"; label: string; min: number; max: number; step: number; unit: string };
+type Field = { key: "people" | "hours" | "rate"; label: string; min: number; max: number; step: number; unit: string };
 
 const FIELDS: Field[] = [
   { key: "people", label: "Працівників із повторюваними задачами", min: 1, max: 100, step: 1, unit: "" },
   { key: "hours", label: "Годин рутини на людину на тиждень", min: 1, max: 30, step: 1, unit: "год" },
   { key: "rate", label: "Вартість години роботи", min: 50, max: 1500, step: 10, unit: "₴" },
-  { key: "share", label: "Частка, яку можна автоматизувати", min: 10, max: 90, step: 5, unit: "%" },
 ];
+
+/*
+ * Visitors cannot know what share of their work is automatable, but they do
+ * know what the work looks like. Each kind maps to a conservative working
+ * assumption; the real share is only known after looking at the process.
+ */
+const KINDS = [
+  { share: 60, title: "Переважно перенесення даних", text: "Копіювання між таблицями, CRM і месенджерами, однакові кроки щодня" },
+  { share: 40, title: "Змішані задачі", text: "Дані, відповіді клієнтам, перевірки — частина кроків повторюється" },
+  { share: 20, title: "Багато рішень", text: "Нестандартні випадки, де часто потрібне судження людини" },
+] as const;
 
 export function Calculator() {
   const uid = useId();
-  const [v, setV] = useState({ people: 5, hours: 8, rate: 200, share: 50 });
+  const [v, setV] = useState({ people: 5, hours: 8, rate: 200, share: 40 });
 
   const routineHours = v.people * v.hours * WEEKS_PER_MONTH;
   const released = routineHours * (v.share / 100);
@@ -67,6 +77,38 @@ export function Calculator() {
                   />
                 </div>
               ))}
+
+              <fieldset>
+                <legend className="text-[14px] text-muted">Яка це рутина?</legend>
+                <div className="mt-3 grid gap-2">
+                  {KINDS.map((k) => {
+                    const on = v.share === k.share;
+                    return (
+                      <label
+                        key={k.share}
+                        className={`flex cursor-pointer items-start gap-3 rounded-md border px-4 py-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fg ${on ? "border-fg bg-surface" : "border-line hover:border-muted/60"}`}
+                      >
+                        <input
+                          type="radio"
+                          name={`${uid}-kind`}
+                          value={k.share}
+                          checked={on}
+                          onChange={() => setV((s) => ({ ...s, share: k.share }))}
+                          className="sr-only"
+                        />
+                        <span aria-hidden="true" className={`mt-1 size-3 shrink-0 border ${on ? "border-fg bg-fg" : "border-muted"}`} />
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-baseline justify-between gap-3">
+                            <span className="text-[15px] text-fg">{k.title}</span>
+                            <span className="shrink-0 font-mono text-[13px] text-muted">≈{k.share}%</span>
+                          </span>
+                          <span className="mt-0.5 block text-[13px] leading-[1.5] text-muted">{k.text}</span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
             </div>
           </div>
 
@@ -93,8 +135,9 @@ export function Calculator() {
             </div>
             <div className="border-t border-line p-6 sm:px-8 lg:px-10">
               <p className="text-[13px] leading-[1.6] text-muted">
-                Розрахунок: працівники × години на тиждень × 4,33 тижня × частка автоматизації × вартість години. Це оцінка
-                вартості робочого часу, а не гарантована економія чи прибуток: реальний ефект залежить від ваших процесів.
+                Розрахунок: працівники × години на тиждень × 4,33 тижня × частка × вартість години. Частки для кожного типу рутини —
+                наші обережні припущення; точну цифру покаже розбір вашого процесу. Це оцінка вартості робочого часу, а не
+                гарантована економія чи прибуток.
               </p>
               <CtaLink className="btn-primary mt-6" placement="calculator">
                 Обговорити автоматизацію <Arrow />
